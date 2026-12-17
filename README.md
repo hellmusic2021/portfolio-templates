@@ -27,6 +27,17 @@ cap-height 對齊、measure、雙語 line-height 平衡係本線嘅差異化。
 - `..\攝影網站\docs\infinite-loop-index-gallery.md`（無限循環畫廊手法）
 - `..\攝影網站\攝影師網站清單.md`＋20 站截圖（`assets/sites/`）
 
+## Reference style（2026-12-18 揀選）
+
+Reference＝**photoyoshi**（Takamitsu Motoyoshi，清單攝影師 #4）＋借 Garden Eight Archives 嘅 Index-as-Gallery 概念（索引即畫廊）。
+
+理由：
+
+1. photoyoshi 係 infinite-loop index gallery 嘅攝影師側體現——horizontal infinite scroll、index／expanded 雙模式、velocity distortion、randomized encounter 四招齊（`..\攝影網站\docs\infinite-loop-index-gallery.md`）。
+2. 佢係攝影師站，同模板嘅買家（攝影師／工作室）同一 persona；Garden Eight 係工作室站，Archives 係文字索引、深色瓷磚牆嘅視覺語言離攝影 portfolio 較遠。
+3. 暖紙色底＋菲林條橫帶啱收藏方向「日式極簡編輯排版 × 捲動敘事／橫向菲林畫廊」；大留白正好係雙語字排（measure、line-height、tracking）嘅展示面。
+4. 純 HTML/CSS/JS 做得埋：逐卡 modulo 定位做無縫循環，無 WebGL、無依賴。
+
 ## 下一步
 
 1. 揀 1 個 reference 風格（由 20 站清單入面揀）
