@@ -17,10 +17,13 @@ cap-height 對齊、measure、雙語 line-height 平衡係本線嘅差異化。
 | Webflow marketplace | $39–$149；攝影類 $59–$99 | 例：Graaf $79、Walter Photography $79 |
 | 免費層 | 滿街係 | 通用模板係紅海，唔好用「generic portfolio」裸賣 |
 
-## 定價建議
+## 定價建議（2026-12-18 修正：ThemeForest 對照落地）
 
-- 主價 **$59–$89**（雙語字排係溢價位，唔好貼近 $39）
-- 多格式分層（Waida 模式）：Framer／Webflow 版 $79、HTML $39、Figma 檔 $19——一份工賣四次
+ThemeForest 查證（小肥魚市調）：HTML 攝影模板實賣 $17–29（Anita $29、Shoot $17）；portfolio 類 $14–24。純 HTML 上唔到 Framer／Webflow 行情——兩組價係唔同場。
+
+- **HTML 版首發 $29–$39**：comparables 帶入內取上緣；雙語字排（CJK＋Latin）係 comparables 冇嘅差異化，支撐帶頂。Gumroad listing 建議價＝$39（收口見 `..\gumroad-listing\listings\portfolio-templates.md`）
+- **$59–$89（Framer $79／Webflow）改列「日後 Framer／Webflow 重造版」層**：真係用呢兩個平台重造嘅版本先食呢層；而家嘅純 HTML 版唔標呢價
+- 多格式分層例子（更新）：HTML 版 $29–39（首發）、Figma 檔 $19；Framer／Webflow 版 $79 屬重造版，出咗先入表
 
 ## 已有資產
 
@@ -88,6 +91,7 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 | `index.html` | 模板＋demo 入口（markup、demo 文案、12 張 placeholder 卡） |
 | `style.css` | 全部樣式；買家旋钮喺 `:root` |
 | `script.js` | 職責單一：loop gallery 互動（drag／wheel／inertia／展開／隨機開場） |
+| `LICENSE.md` | 共用買家條款（one studio per purchase；原檔＝`..\gumroad-listing\LICENSE.md`） |
 | `log.md` | 結構化變更記錄 |
 | `README.md` | 本檔 |
 
@@ -95,7 +99,7 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 
 1. ~~揀 reference style~~ → done（見上）
 2. ~~MVP：一個模板、一個 live demo~~ → done
-3. 上架：Framer／Webflow marketplace＋Gumroad 雙場
+3. ~~上架：Framer／Webflow marketplace＋Gumroad 雙場~~ → **Gumroad 首場已定**（owner 拍板）：listing copy 就緒＝`..\gumroad-listing\`（paste-ready，等 owner 開帳號上架）；Framer／Webflow 留做重造版後話
 4. 殘留（item 51 polish）：
    - ~~velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）~~ → done：viewfinder 透鏡＋菲林帶 edge curl
    - ~~mobile 拖曳手感未實機測~~ → done：touch 路徑檢查＋修正（見 Mobile／touch 節）；實機殘留喺該節註明
