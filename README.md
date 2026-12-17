@@ -1,6 +1,7 @@
 # Portfolio Templates — 中日雙語字排模板產品線
 
 > 狀態：**MVP**（2026-12-18）。首件產品＝`photo-loop` 模板＋live demo（repo root 即模板本體）。
+> Live demo＝<https://hellmusic2021.github.io/portfolio-templates/>（GitHub Pages，master root；部署三步見 `docs/deploy.md`）。
 > 產品線＝賣俾攝影師／工作室嘅 website 模板。
 > 兄弟產品線：`..\client-gallery\`（選相交相工具）、`..\ai-workflow-packs\`（AI 內容包）。
 
@@ -73,8 +74,10 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 
 - **點開**：double-click `index.html`（或拖入瀏覽器）；`file://` 即得，唔使 server。
 - **點換文案**：改 `index.html` 入面 hero／about／figcaption 嘅文字；混排句標 `lang="..."`，字排旋钮自動跟語言行。
-- **點換圖**：每個 `.photo` 色塊由張卡 inline `--ph` 控制（換色＝改 `--ph`）；用真圖喺 `<figure class="photo">` 入面加 `<img src="..." alt="">`，圖會 cover 色塊。
+- **點換圖**：12 張卡預裝免版權樣張（`assets/photos/`，來源／photographer／license 見 `assets/photos/CREDITS.md`）；換圖＝換 `<figure class="photo">` 入面嘅 `<img src>`。抽走 `<img>` 即退回色塊 fallback——張卡 inline `--ph` 係色塊旋钮（換色＝改 `--ph`）。
 - **點 zoom 展開圖**：wheel 或 click 放大（around 游標／click 點）、drag 平移、再 click 復原；placeholder 色塊同 `<img>` 一齊 scale／pan——卡入有 `<img>` 會抄入展開檢視先 zoom 得到真圖。
+- **點 share 單張圖**：`index.html?open=N`（1-based）直接展開第 N 件作品——單圖連結同 listing 截圖都用得。
+- **點部署**：GitHub Pages／Netlify／Cloudflare Pages 見 `docs/deploy.md`；本 repo 嘅 live URL 喺頁首。
 - **調旋钮**：全部喺 `style.css` `:root`。
 
 ### Mobile／touch（item 51②）
@@ -88,9 +91,11 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 
 | 檔案 | 職責 |
 |---|---|
-| `index.html` | 模板＋demo 入口（markup、demo 文案、12 張 placeholder 卡） |
+| `index.html` | 模板＋demo 入口（markup、demo 文案、12 張卡——預裝樣張圖） |
 | `style.css` | 全部樣式；買家旋钮喺 `:root` |
-| `script.js` | 職責單一：loop gallery 互動（drag／wheel／inertia／展開／隨機開場） |
+| `script.js` | 職責單一：loop gallery 互動（drag／wheel／inertia／展開／隨機開場）；`?open=N` deep link |
+| `assets/photos/` | 12 張 demo 樣張＋`CREDITS.md`（每張 source／photographer／license） |
+| `docs/` | 上架圖資：cover／thumb HTML sources＋截圖 PNG＋`deploy.md`（部署＋re-render 手順） |
 | `LICENSE.md` | 共用買家條款（one studio per purchase；原檔＝`..\gumroad-listing\LICENSE.md`） |
 | `log.md` | 結構化變更記錄 |
 | `README.md` | 本檔 |
