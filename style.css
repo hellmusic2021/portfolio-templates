@@ -96,7 +96,10 @@ a { color: inherit; }
 }
 
 /* ========== 4. Loop gallery ========== */
-.loop { position: relative; overflow: hidden; padding: 8px 0 40px; }
+/* overflow:clip (not hidden): the strip must never become a scroll
+   container — transformed cards would extend scrollable overflow and
+   focus/scrollIntoView would slide cards under the pointer. */
+.loop { position: relative; overflow: hidden; overflow: clip; padding: 8px 0 40px; }
 .strip { position: relative; list-style: none; margin: 0; height: var(--strip-h); }
 .card {
   position: absolute;

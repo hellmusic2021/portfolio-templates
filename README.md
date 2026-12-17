@@ -1,6 +1,7 @@
 # Portfolio Templates — 中日雙語字排模板產品線
 
-> 狀態：seed（2026-12-18）。產品線＝賣俾攝影師／工作室嘅 website 模板。
+> 狀態：**MVP**（2026-12-18）。首件產品＝`photo-loop` 模板＋live demo（repo root 即模板本體）。
+> 產品線＝賣俾攝影師／工作室嘅 website 模板。
 > 兄弟產品線：`..\client-gallery\`（選相交相工具）、`..\ai-workflow-packs\`（AI 內容包）。
 
 ## Positioning
@@ -38,8 +39,51 @@ Reference＝**photoyoshi**（Takamitsu Motoyoshi，清單攝影師 #4）＋借 G
 3. 暖紙色底＋菲林條橫帶啱收藏方向「日式極簡編輯排版 × 捲動敘事／橫向菲林畫廊」；大留白正好係雙語字排（measure、line-height、tracking）嘅展示面。
 4. 純 HTML/CSS/JS 做得埋：逐卡 modulo 定位做無縫循環，無 WebGL、無依賴。
 
+## 模板：photo-loop
+
+純 HTML/CSS/JS——無 build tools、無 framework、無依賴。開檔即跑。
+
+結構＝photoyoshi 式 infinite-loop index gallery：橫向菲林條**本身係索引**（Index-as-Gallery），無分頁感。
+Signature interaction＝條 strip：
+
+- **Horizontal infinite scroll**：逐卡 modulo 定位，捲到底接回開頭，無縫
+- **Drag＋wheel＋inertia**：pointer 拖曳、滾輪橫移、放開有慣性
+- **Velocity distortion**：捲速讓卡片輕微 skew
+- **Index／expanded 雙模式**：點卡入展開檢視（prev／next／Esc 返回）
+- **Randomized encounter**：每次進站開頭畫面不同
+
+### 雙語字排四旋钮（`style.css` 嘅 `:root`，賣家可調）
+
+| 旋钮 | 變數 | 預設 | 説明 |
+|---|---|---|---|
+| cap-height／baseline 對齊 | `--cjk-nudge` | `0.03em` | 混排標題入面 CJK 行下移，baseline 讀成一行（SF ↔ Hiragino Sans） |
+| 內文 size＋line-height | `--body-en`／`--body-ja`／`--leading` | 16px／15px／24px | EN 16px、JA 15px、共用 line-height 24px |
+| JA tracking | `--ja-tracking` | `0.6pt` | JA 內文＋0.6pt letter-spacing |
+| measure | `--measure` | `512px` | 內文欄寬 |
+
+另有 `--font-latin`／`--font-cjk` 字組、`--display-tracking`（EN 標題收字距）。
+Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 就自動生效。
+
+## Demo 指示
+
+- **點開**：double-click `index.html`（或拖入瀏覽器）；`file://` 即得，唔使 server。
+- **點換文案**：改 `index.html` 入面 hero／about／figcaption 嘅文字；混排句標 `lang="..."`，字排旋钮自動跟語言行。
+- **點換圖**：每個 `.photo` 色塊由張卡 inline `--ph` 控制（換色＝改 `--ph`）；用真圖喺 `<figure class="photo">` 入面加 `<img src="..." alt="">`，圖會 cover 色塊。
+- **調旋钮**：全部喺 `style.css` `:root`。
+
+## 檔案清單
+
+| 檔案 | 職責 |
+|---|---|
+| `index.html` | 模板＋demo 入口（markup、demo 文案、12 張 placeholder 卡） |
+| `style.css` | 全部樣式；買家旋钮喺 `:root` |
+| `script.js` | 職責單一：loop gallery 互動（drag／wheel／inertia／展開／隨機開場） |
+| `log.md` | 結構化變更記錄 |
+| `README.md` | 本檔 |
+
 ## 下一步
 
-1. 揀 1 個 reference 風格（由 20 站清單入面揀）
-2. MVP：一個模板、一個 live demo
-3. 上架：Framer／Webflow marketplace ＋ Gumroad 雙場
+1. ~~揀 reference style~~ → done（見上）
+2. ~~MVP：一個模板、一個 live demo~~ → done
+3. 上架：Framer／Webflow marketplace＋Gumroad 雙場
+4. 殘留：velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）；mobile 拖曳手感未實機測；展開檢視無圖zoom
