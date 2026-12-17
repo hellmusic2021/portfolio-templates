@@ -1,0 +1,138 @@
+/* photo-loop — bilingual photography portfolio template.
+   Sections: tokens / base / type / header+hero / loop gallery /
+   expanded view / about+footer. Buyer knobs live in :root. */
+
+/* ========== 1. Tokens ========== */
+:root {
+  /* palette: warm paper, low saturation (Japanese minimalism) */
+  --paper: #f2efe7;
+  --ink: #26231c;
+  --ink-soft: #6f6a5c;
+  --line: #d8d2c2;
+  /* gallery geometry */
+  --card-w: 240px;
+  --card-h: 320px;
+  --card-gap: 24px;
+  --strip-h: 460px;
+}
+
+/* ========== 2. Base ========== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+a { color: inherit; }
+
+/* ========== 3. Header + hero ========== */
+.site-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 28px;
+}
+.mark { font-weight: 600; text-decoration: none; letter-spacing: 0.02em; }
+.site-head nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+.site-head nav a:hover { color: var(--ink); }
+.hero { padding: 56px 28px 32px; }
+.display {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ========== 4. Loop gallery ========== */
+.loop { position: relative; overflow: hidden; padding: 8px 0 40px; }
+.strip { position: relative; list-style: none; margin: 0; height: var(--strip-h); }
+.card {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: var(--card-w);
+  cursor: grab;
+  touch-action: pan-y; /* vertical page scroll passes through; horizontal = drag */
+  will-change: transform;
+}
+.card:active { cursor: grabbing; }
+.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.photo {
+  position: relative;
+  margin: 0;
+  height: var(--card-h);
+  background: var(--ph, #b9b0a0);
+}
+/* image swap hook: drop an <img> inside .photo to cover the color block */
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo figcaption {
+  position: absolute;
+  top: 100%;
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.photo figcaption b { color: var(--ink); font-weight: 600; letter-spacing: 0.02em; }
+
+/* ========== 5. Expanded view ========== */
+.view {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 239, 231, 0.96);
+}
+.view[hidden] { display: none; }
+.view-inner { max-width: min(720px, 88vw); text-align: center; }
+.view-photo {
+  position: relative;
+  margin: 0 auto;
+  width: min(66vw, 420px);
+  height: min(60vh, 520px);
+  background: var(--ph, #b9b0a0);
+}
+.view-cap { font-size: 13px; color: var(--ink-soft); }
+.view-nav { margin-top: 12px; }
+.view-nav button {
+  margin: 0 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+body.locked { overflow: hidden; }
+
+/* ========== 6. About + footer ========== */
+.about { padding: 48px 28px; }
+.about h2 { font-size: 20px; letter-spacing: 0.02em; }
+.site-foot {
+  padding: 28px 28px 56px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  :root { --card-w: 200px; --card-h: 260px; --strip-h: 380px; }
+  .hero, .about, .site-foot, .site-head { padding-left: 18px; padding-right: 18px; }
+}
