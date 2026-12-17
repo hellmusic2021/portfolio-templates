@@ -1,7 +1,8 @@
 /* photo-loop gallery — one job: drive the horizontal infinite strip.
    Techniques (docs/infinite-loop-index-gallery.md):
    horizontal infinite scroll (per-card modulo positioning),
-   drag + wheel + inertia, velocity skew, index/expanded dual mode,
+   drag + wheel + inertia, viewfinder local distortion (pointer lens +
+   film-band edge curl), index/expanded dual mode,
    randomized start (randomized encounter). */
 (() => {
   "use strict";
@@ -19,13 +20,47 @@
   let moved = 0;
   let downCard = null;
 
-  /* Place every card by modulo so the strip loops seamlessly. */
+  /* Viewfinder lens: the pointer is the viewfinder. Distortion concentrates
+     around it and fades out elsewhere — photoyoshi deforms locally (hover
+     near the cursor), not with one global skew over every card. lensOn eases
+     0..1 so the lens fades in/out instead of snapping. */
+  let lensX = 0, lensGoal = 0, lensOn = 0;
+  strip.addEventListener("pointermove", (e) => { lensX = e.clientX; lensGoal = 1; });
+  strip.addEventListener("pointerleave", () => { lensGoal = 0; });
+  strip.addEventListener("pointercancel", () => { lensGoal = 0; });
+
+  /* Place every card by modulo so the strip loops seamlessly. Per-card,
+     local deformation only:
+     - lens: velocity skew + magnification scale with proximity to the
+       pointer (quadratic falloff inside --distort-radius);
+     - film-band curl: cards near the viewport edges bend away (translateY
+       arc + rotateY + shrink), the photoyoshi band look from the screenshot;
+       the middle stays flat. */
   function render() {
-    const w = cards.length * step();
-    const skew = clamp(vel * 0.12, -4, 4); // velocity distortion
+    const cw = num("--card-w");
+    const st = cw + num("--card-gap");
+    const w = cards.length * st;
+    const radius = num("--distort-radius") || 300;
+    const mid = innerWidth / 2;
+    const skew = clamp(vel * 0.12, -4, 4); // velocity distortion, localised by the lens
+    lensOn += (lensGoal - lensOn) * 0.18; // ease the lens in/out
     cards.forEach((card, i) => {
-      const offset = mod(i * step() - x, w) - step();
-      card.style.transform = "translateX(" + offset + "px) skewX(" + skew + "deg)";
+      const offset = mod(i * st - x, w) - st;
+      const cx = offset + cw / 2; // card centre in viewport x
+      let t = 0; // lens weight: 1 at the pointer, 0 beyond the radius
+      if (lensOn > 0.01) {
+        t = lensOn * clamp(1 - Math.abs(cx - lensX) / radius, 0, 1);
+        t *= t; // quadratic falloff keeps the deformation near the viewfinder
+      }
+      const edge = clamp((Math.abs(cx - mid) / mid - 0.62) / 0.38, 0, 1);
+      const curl = edge * edge * (3 - 2 * edge); // smoothstep: flat middle, curled edges
+      const arcY = 44 * curl;
+      const tilt = (cx < mid ? 24 : -24) * curl;
+      const shrink = 1 - 0.12 * curl;
+      const mag = 1 + 0.06 * t; // the viewfinder magnifies what it centres on
+      card.style.transform =
+        "translateX(" + offset + "px) translateY(" + arcY + "px) scale(" +
+        (mag * shrink) + ") skewX(" + (skew * t) + "deg) rotateY(" + tilt + "deg)";
     });
     vel *= 0.92; // inertia decay
     requestAnimationFrame(render);

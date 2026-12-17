@@ -6,3 +6,4 @@
 - 2026-12-18 / feat / index.html, style.css / 模板骨架：header、雙語 hero、12 卡 strip、expanded dialog、layout CSS。
 - 2026-12-18 / feat / style.css / 雙語字排落地：四旋钮入 `:root` 變數＋`:lang()` per-script 規則。
 - 2026-12-18 / feat / script.js, style.css, README.md, log.md / demo 完成：infinite-loop 互動（drag／wheel／inertia、velocity skew、expanded view、randomized start）；`.loop` 改 overflow:clip 防 focus scroll；click 改 delegation（pointer capture retarget）；README seed→MVP。
+- 2026-12-18 / feat / script.js, style.css, README.md, log.md / item 51①：velocity distortion 改取景器式 local deformation——pointer 透鏡（proximity 加權 skew＋magnify、quadratic falloff、lensOn ease in/out）＋菲林帶 edge curl（photoyoshi 截圖：edge 卡 translateY arc＋rotateY＋shrink）；新 knob `--distort-radius`；`.strip` 加 perspective。embedded browser 實測（foreground tab）：drag 中透鏡下卡 skew 3.58°＋scale 1.054，鄰卡 0.12°，遠卡 0°；edge 卡 curl 可見。

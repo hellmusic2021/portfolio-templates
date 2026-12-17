@@ -33,6 +33,10 @@
   --card-h: 320px;
   --card-gap: 24px;
   --strip-h: 460px;
+  /* knob 5 — viewfinder lens radius: local distortion concentrates inside
+     this radius around the pointer (photoyoshi deformation, see
+     ..\攝影網站\docs\infinite-loop-index-gallery.md); outside it cards stay true */
+  --distort-radius: 300px;
 }
 
 /* ========== 2. Base ========== */
@@ -100,7 +104,7 @@ a { color: inherit; }
    container — transformed cards would extend scrollable overflow and
    focus/scrollIntoView would slide cards under the pointer. */
 .loop { position: relative; overflow: hidden; overflow: clip; padding: 8px 0 40px; }
-.strip { position: relative; list-style: none; margin: 0; height: var(--strip-h); }
+.strip { position: relative; list-style: none; margin: 0; height: var(--strip-h); perspective: 1400px; /* depth for the film-band edge curl (rotateY) */ }
 .card {
   position: absolute;
   top: 24px;

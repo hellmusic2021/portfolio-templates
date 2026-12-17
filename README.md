@@ -48,7 +48,7 @@ Signature interaction＝條 strip：
 
 - **Horizontal infinite scroll**：逐卡 modulo 定位，捲到底接回開頭，無縫
 - **Drag＋wheel＋inertia**：pointer 拖曳、滾輪橫移、放開有慣性
-- **Velocity distortion**：捲速讓卡片輕微 skew
+- **Viewfinder local distortion**：透鏡跟住指標——近指標嘅卡隨捲速 skew＋輕微放大，帶嘅兩端似菲林咭彎；透鏡外嘅卡保持平直（photoyoshi 取景器式 local deformation，唔係全卡一齊 skew）
 - **Index／expanded 雙模式**：點卡入展開檢視（prev／next／Esc 返回）
 - **Randomized encounter**：每次進站開頭畫面不同
 
@@ -61,7 +61,8 @@ Signature interaction＝條 strip：
 | JA tracking | `--ja-tracking` | `0.6pt` | JA 內文＋0.6pt letter-spacing |
 | measure | `--measure` | `512px` | 內文欄寬 |
 
-另有 `--font-latin`／`--font-cjk` 字組、`--display-tracking`（EN 標題收字距）。
+另有 `--font-latin`／`--font-cjk` 字組、`--display-tracking`（EN 標題收字距）、
+`--distort-radius`（viewfinder 透鏡半徑，預設 `300px`；local distortion 集中喺呢個半徑入面）。
 Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 就自動生效。
 
 ## Demo 指示
@@ -86,4 +87,7 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 1. ~~揀 reference style~~ → done（見上）
 2. ~~MVP：一個模板、一個 live demo~~ → done
 3. 上架：Framer／Webflow marketplace＋Gumroad 雙場
-4. 殘留：velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）；mobile 拖曳手感未實機測；展開檢視無圖zoom
+4. 殘留（item 51 polish）：
+   - ~~velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）~~ → done：viewfinder 透鏡＋菲林帶 edge curl
+   - mobile 拖曳手感未實機測
+   - 展開檢視無圖 zoom
