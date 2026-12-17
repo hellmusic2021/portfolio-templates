@@ -9,6 +9,25 @@
   --ink: #26231c;
   --ink-soft: #6f6a5c;
   --line: #d8d2c2;
+  /* knob 0 — font stacks: Latin first so CJK falls back per glyph.
+     Balance doc pairs San Francisco (Latin) with Hiragino Sans (JA). */
+  --font-latin: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  /* knob 1 — cap-height / baseline alignment: nudge CJK runs inside
+     mixed display lines so baselines read as one line (SF <-> Hiragino) */
+  --cjk-nudge: 0.03em;
+  /* knob 2 — body sizes + shared leading (balance doc: EN 16px / JA 15px,
+     line-height 24px for both) */
+  --body-en: 16px;
+  --body-ja: 15px;
+  --leading: 24px;
+  /* knob 3 — JA body tracking: +0.6pt letter-spacing (balance doc) */
+  --ja-tracking: 0.6pt;
+  /* knob 4 — measure: body column width (balance doc: 512px) */
+  --measure: 512px;
+  /* display tracking: EN headings tighten letter-spacing (balance doc) */
+  --display-tracking: -0.015em;
   /* gallery geometry */
   --card-w: 240px;
   --card-h: 320px;
@@ -23,11 +42,28 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
+  font-family: var(--font-latin);
+  font-size: var(--body-en);
+  line-height: var(--leading);
 }
 a { color: inherit; }
+
+/* ========== 2b. Bilingual type rules (balance doc) ========== */
+/* Per-script balance via :lang(): CJK glyph family everywhere (markup
+   marks runs with lang="..."); JA body size + tracking inside body copy
+   (.prose) so mixed lines stay balanced. Latin keeps EN body size. */
+:lang(ja), :lang(zh-Hant), :lang(zh) { font-family: var(--font-cjk); }
+.prose :lang(ja),
+.prose :lang(zh-Hant),
+.prose :lang(zh) {
+  font-size: var(--body-ja);
+  letter-spacing: var(--ja-tracking);
+}
+/* Knob 1 hook: CJK spans inside display lines get the baseline nudge. */
+.display .cjk { position: relative; top: var(--cjk-nudge); }
+/* Knob 4 hook: every body column respects the measure. */
+.prose { max-width: var(--measure); }
+.display { letter-spacing: var(--display-tracking); }
 
 /* ========== 3. Header + hero ========== */
 .site-head {
