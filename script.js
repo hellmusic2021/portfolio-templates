@@ -79,11 +79,13 @@
     drag = e.clientX;
     moved += Math.abs(dx);
     x -= dx;
-    vel = -dx;
+    vel = clamp(-dx, -48, 48); // flick cap: one huge move must not launch inertia
   });
-  const endDrag = () => { drag = null; };
+  const endDrag = () => { drag = null; }; // release: inertia keeps vel (glide)
+  /* pointercancel: the browser took the gesture (vertical page scroll,
+     system gesture) — the horizontal flick is over, so kill vel too. */
   strip.addEventListener("pointerup", endDrag);
-  strip.addEventListener("pointercancel", endDrag);
+  strip.addEventListener("pointercancel", () => { drag = null; vel = 0; });
   strip.addEventListener("wheel", (e) => {
     e.preventDefault();
     x += e.deltaX || e.deltaY;

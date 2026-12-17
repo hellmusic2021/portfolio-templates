@@ -104,14 +104,24 @@ a { color: inherit; }
    container — transformed cards would extend scrollable overflow and
    focus/scrollIntoView would slide cards under the pointer. */
 .loop { position: relative; overflow: hidden; overflow: clip; padding: 8px 0 40px; }
-.strip { position: relative; list-style: none; margin: 0; height: var(--strip-h); perspective: 1400px; /* depth for the film-band edge curl (rotateY) */ }
+.strip {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  height: var(--strip-h);
+  perspective: 1400px; /* depth for the film-band edge curl (rotateY) */
+  touch-action: pan-y; /* vertical page scroll passes through; horizontal = strip drag */
+  user-select: none;
+  -webkit-user-select: none; /* a drag must not select caption text */
+}
 .card {
   position: absolute;
   top: 24px;
   left: 0;
   width: var(--card-w);
   cursor: grab;
-  touch-action: pan-y; /* vertical page scroll passes through; horizontal = drag */
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap */
+  -webkit-touch-callout: none; /* no long-press callout over photos */
   will-change: transform;
 }
 .card:active { cursor: grabbing; }

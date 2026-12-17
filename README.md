@@ -72,6 +72,13 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 - **點換圖**：每個 `.photo` 色塊由張卡 inline `--ph` 控制（換色＝改 `--ph`）；用真圖喺 `<figure class="photo">` 入面加 `<img src="..." alt="">`，圖會 cover 色塊。
 - **調旋钮**：全部喺 `style.css` `:root`。
 
+### Mobile／touch（item 51②）
+
+- Strip 行 `touch-action: pan-y`：**直向滑＝捲頁、橫向滑＝拖 strip**，兩條路不互相 hijack；drag 期間不選字（`user-select: none`）、tap 無灰閃、長按無 callout。
+- Touch 拖曳放開有 inertia glide；flick 速度設上限（±48px／frame），一次大跳不會把條帶射出去。
+- `pointercancel`（瀏覽器接手直向捲頁／系統手勢）＝拖曳即時失效＋慣性歸零，不留殘速。
+- 實機先測得嘅殘留：iOS rubber-band 手感、真機手指嘅 touch-action 仲裁（embedded browser 用 synthetic touch events 測邏輯路徑；仲裁係瀏覽器行為）、strip 上 pinch／double-tap zoom 被 `touch-action` 關掉（頁內其他位置仍可 zoom）。
+
 ## 檔案清單
 
 | 檔案 | 職責 |
@@ -89,5 +96,5 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 3. 上架：Framer／Webflow marketplace＋Gumroad 雙場
 4. 殘留（item 51 polish）：
    - ~~velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）~~ → done：viewfinder 透鏡＋菲林帶 edge curl
-   - mobile 拖曳手感未實機測
+   - ~~mobile 拖曳手感未實機測~~ → done：touch 路徑檢查＋修正（見 Mobile／touch 節）；實機殘留喺該節註明
    - 展開檢視無圖 zoom
