@@ -123,13 +123,19 @@
 <!-- Expanded view (index/expanded dual mode). Filled by script.js. -->
 <div class="view" hidden role="dialog" aria-modal="true" aria-label="Expanded photo">
   <div class="view-inner">
-    <figure class="view-photo"></figure>
+    <figure class="view-photo">
+      <div class="view-zoom"><img alt="" hidden></div>
+    </figure>
     <p class="view-cap"></p>
     <div class="view-nav">
       <button data-step="-1" aria-label="Previous">&#8592;</button>
       <button data-step="1" aria-label="Next">&#8594;</button>
       <button class="view-close" aria-label="Close">&#215;</button>
     </div>
+    <p class="view-hint">
+      <span lang="en">Scroll or click to zoom · drag to pan · click again to reset</span>
+      <span lang="ja">スクロール／クリックでズーム・ドラッグで移動</span>
+    </p>
   </div>
 </div>
 

@@ -49,7 +49,7 @@ Signature interaction＝條 strip：
 - **Horizontal infinite scroll**：逐卡 modulo 定位，捲到底接回開頭，無縫
 - **Drag＋wheel＋inertia**：pointer 拖曳、滾輪橫移、放開有慣性
 - **Viewfinder local distortion**：透鏡跟住指標——近指標嘅卡隨捲速 skew＋輕微放大，帶嘅兩端似菲林咭彎；透鏡外嘅卡保持平直（photoyoshi 取景器式 local deformation，唔係全卡一齊 skew）
-- **Index／expanded 雙模式**：點卡入展開檢視（prev／next／Esc 返回）
+- **Index／expanded 雙模式**：點卡入展開檢視（prev／next／Esc 返回）；展開檢視有圖 zoom——wheel／click 放大、drag 平移、再 click 復原（上限 `--zoom-max`）
 - **Randomized encounter**：每次進站開頭畫面不同
 
 ### 雙語字排四旋钮（`style.css` 嘅 `:root`，賣家可調）
@@ -62,7 +62,8 @@ Signature interaction＝條 strip：
 | measure | `--measure` | `512px` | 內文欄寬 |
 
 另有 `--font-latin`／`--font-cjk` 字組、`--display-tracking`（EN 標題收字距）、
-`--distort-radius`（viewfinder 透鏡半徑，預設 `300px`；local distortion 集中喺呢個半徑入面）。
+`--distort-radius`（viewfinder 透鏡半徑，預設 `300px`；local distortion 集中喺呢個半徑入面）、
+`--zoom-max`（展開檢視 zoom 上限，預設 `4`）。
 Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 就自動生效。
 
 ## Demo 指示
@@ -70,6 +71,7 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 - **點開**：double-click `index.html`（或拖入瀏覽器）；`file://` 即得，唔使 server。
 - **點換文案**：改 `index.html` 入面 hero／about／figcaption 嘅文字；混排句標 `lang="..."`，字排旋钮自動跟語言行。
 - **點換圖**：每個 `.photo` 色塊由張卡 inline `--ph` 控制（換色＝改 `--ph`）；用真圖喺 `<figure class="photo">` 入面加 `<img src="..." alt="">`，圖會 cover 色塊。
+- **點 zoom 展開圖**：wheel 或 click 放大（around 游標／click 點）、drag 平移、再 click 復原；placeholder 色塊同 `<img>` 一齊 scale／pan——卡入有 `<img>` 會抄入展開檢視先 zoom 得到真圖。
 - **調旋钮**：全部喺 `style.css` `:root`。
 
 ### Mobile／touch（item 51②）
@@ -97,4 +99,4 @@ Per-script 規則行 `:lang()`：混排文案標 `lang="ja"`／`lang="zh-Hant"` 
 4. 殘留（item 51 polish）：
    - ~~velocity distortion 係全卡 skew（photoyoshi 係取景器式 local distortion）~~ → done：viewfinder 透鏡＋菲林帶 edge curl
    - ~~mobile 拖曳手感未實機測~~ → done：touch 路徑檢查＋修正（見 Mobile／touch 節）；實機殘留喺該節註明
-   - 展開檢視無圖 zoom
+   - ~~展開檢視無圖 zoom~~ → done：wheel／click zoom＋drag pan（見 Demo 指示）

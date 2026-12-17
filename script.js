@@ -95,12 +95,82 @@
   const view = document.querySelector(".view");
   const vPhoto = view.querySelector(".view-photo");
   const vCap = view.querySelector(".view-cap");
+  const zLayer = vPhoto.querySelector(".view-zoom");
+  const zImg = zLayer.querySelector("img");
   let current = 0;
+
+  /* Expanded-view zoom: wheel or click zooms around the pointer, drag pans
+     once zoomed, click again resets. Prev／next／Esc keep working as before
+     (they only call show/open/close, which reset the zoom). */
+  let zScale = 1, zX = 0, zY = 0, zMoved = 0, zDrag = null;
+  const zoomMax = () => num("--zoom-max") || 4;
+  function applyZoom() {
+    zLayer.style.transform =
+      "translate(" + zX + "px, " + zY + "px) scale(" + zScale + ")";
+    vPhoto.classList.toggle("zoomed", zScale > 1.01);
+  }
+  function clampPan() {
+    zX = clamp(zX, -(zScale - 1) * vPhoto.clientWidth, 0);
+    zY = clamp(zY, -(zScale - 1) * vPhoto.clientHeight, 0);
+  }
+  function resetZoom() { zScale = 1; zX = 0; zY = 0; applyZoom(); }
+  /* Zoom around a point local to the frame: keep the content point that
+     was under it pinned there (transform-origin 0 0 math). */
+  function zoomAt(mx, my, next) {
+    const k = next / zScale;
+    zX = mx - (mx - zX) * k;
+    zY = my - (my - zY) * k;
+    zScale = next;
+    clampPan();
+    applyZoom();
+  }
+  vPhoto.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const r = vPhoto.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top,
+      clamp(zScale * Math.exp(-e.deltaY * 0.002), 1, zoomMax()));
+  }, { passive: false });
+  vPhoto.addEventListener("pointerdown", (e) => {
+    zDrag = { x: e.clientX, y: e.clientY, zx: zX, zy: zY, moved: 0 };
+    zMoved = 0;
+    vPhoto.setPointerCapture(e.pointerId);
+  });
+  vPhoto.addEventListener("pointermove", (e) => {
+    if (!zDrag) return;
+    const dx = e.clientX - zDrag.x, dy = e.clientY - zDrag.y;
+    zDrag.moved += Math.abs(dx) + Math.abs(dy);
+    zX = zDrag.zx + dx;
+    zY = zDrag.zy + dy;
+    clampPan();
+    applyZoom();
+  });
+  const zEnd = () => { if (zDrag) zMoved = zDrag.moved; zDrag = null; };
+  vPhoto.addEventListener("pointerup", zEnd);
+  vPhoto.addEventListener("pointercancel", zEnd);
+  vPhoto.addEventListener("click", (e) => {
+    if (zMoved > 6) return; // a pan, not a tap
+    const r = vPhoto.getBoundingClientRect();
+    if (zScale > 1.01) resetZoom();
+    else zoomAt(e.clientX - r.left, e.clientY - r.top, Math.min(2.5, zoomMax()));
+  });
+
   function show(i) {
     current = mod(i, cards.length);
     const card = cards[current];
-    vPhoto.style.setProperty("--ph", card.style.getPropertyValue("--ph"));
+    zLayer.style.setProperty("--ph", card.style.getPropertyValue("--ph"));
+    /* image swap hook: a card <img> is copied into the zoom layer, so the
+       expanded view zooms the real photo, not just the color block */
+    const img = card.querySelector(".photo img");
+    if (img) {
+      zImg.src = img.getAttribute("src");
+      zImg.alt = img.getAttribute("alt") || "";
+      zImg.hidden = false;
+    } else {
+      zImg.removeAttribute("src");
+      zImg.hidden = true;
+    }
     vCap.innerHTML = card.querySelector("figcaption").innerHTML;
+    resetZoom();
   }
   function open(i) {
     show(i);
@@ -110,6 +180,7 @@
   function close() {
     view.hidden = true;
     document.body.classList.remove("locked");
+    resetZoom();
   }
   cards.forEach((card, i) => {
     card.addEventListener("keydown", (e) => {
