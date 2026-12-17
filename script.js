@@ -182,6 +182,10 @@
     document.body.classList.remove("locked");
     resetZoom();
   }
+  /* Deep link: index.html?open=N (1-based) opens that work in the expanded
+     view on load — shareable photo links and listing screenshots. */
+  const wanted = new URLSearchParams(location.search).get("open");
+  if (wanted) open(clamp(Number(wanted) || 1, 1, cards.length) - 1);
   cards.forEach((card, i) => {
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
